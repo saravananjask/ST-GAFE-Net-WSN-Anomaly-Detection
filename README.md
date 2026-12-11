@@ -10,13 +10,28 @@ Frequency-Enhanced Learning for Fault and Anomaly Detection in Wireless Sensor N
 
 Scripts of the first submission were removed from this repository. They are not used for any reported result.
 
+## Environment used for the reported results
+Python 3.14.7, PyTorch 2.13.0, scikit-learn 1.9.0, SHAP 0.52.0. Everything ran on CPU (16 threads, 24 GB RAM); no GPU code is used.
+Install with `pip install -r requirements.txt`.
+
+**Expect small differences.** Neural-network results can change slightly with the PyTorch version, the number of threads and the hardware, even with the same seeds. The numbers in the paper come from the seeds listed below. Compare your results with `results_tables.xlsx`; differences in the third decimal are normal.
+
 ## Datasets (not included, download them yourself)
 - WSN Fault: https://github.com/tmoulahi/Dataset-for-WSN-fault-detection
 - Intel Berkeley Lab: http://db.csail.mit.edu/labdata/labdata.html
 - SWaT: https://www.kaggle.com/datasets/vishala28/swat-dataset-secure-water-treatment-system
 - WSN-DS: https://www.kaggle.com/datasets/bassamkasasbeh1/wsnds
 
-Put them in one folder and pass it with `--root`. The expected layout is read in `get_data` inside `STGAFE_V2.py`.
+Put them in one folder and pass it with `--root`. Expected layout:
+```
+<data folder>/
+  Dataset-for-WSN-fault-detection-master/   (unzipped GitHub repo, with its .xlsx files)
+  Intel lab data.txt/data.txt
+  SWAT/normal.csv
+  SWAT/attack.csv
+  WSN-DS/WSN-DS.csv
+```
+The loaders are in `STGAFE_V2.py` (`load_wsn_fault`, `load_intel`, `load_swat`, `load_wsn_ds`). Always pass `--root`; the default in the script is a path on the authors' computer.
 
 ## Run
 ```
@@ -37,6 +52,9 @@ Add `--quick` for a fast smoke test.
 - Seeds 0-4 for the main results, 0-2 for baselines and ablation.
 - Intel Lab has no labels: faults are injected by fixed rules (seeds 123 for training, 456 for test).
 - Timing: forward pass only, CPU, excludes preprocessing and SHAP.
+
+## Licence
+MIT (see `LICENSE`). The datasets have their own licences and are not redistributed here.
 
 ## Citation
 Please cite the paper once it is published.
